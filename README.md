@@ -1,86 +1,86 @@
-# YovelLabs: лендинг
+# YovelLabs: landing page
 
-Сайт студии YovelLabs: AI и автоматизация для бизнеса. Язык сайта: английский.
+Website of YovelLabs, a studio for AI and automation for business. The site is in English.
 
-## Стек
+## Stack
 
 - [SvelteKit](https://svelte.dev/docs/kit) (Svelte 5, runes) + TypeScript
 - Vite
-- Деплой: Cloudflare Workers (`@sveltejs/adapter-cloudflare`, конфиг в `wrangler.jsonc`)
-- Шрифт: Inter Variable (`@fontsource-variable/inter`)
-- Prettier для форматирования
+- Deployment: Cloudflare Workers (`@sveltejs/adapter-cloudflare`, config in `wrangler.jsonc`)
+- Font: Inter Variable (`@fontsource-variable/inter`)
+- Prettier for formatting
 
-## Быстрый старт
+## Quick start
 
-Нужен Node.js 22+.
+Requires Node.js 22+.
 
 ```bash
 npm install
-npm run gen        # сгенерировать типы Cloudflare (worker-configuration.d.ts)
+npm run gen        # generate Cloudflare types (worker-configuration.d.ts)
 npm run dev        # http://localhost:5173
 ```
 
-## Команды
+## Scripts
 
-| Команда           | Что делает                                                   |
-| ----------------- | ------------------------------------------------------------ |
-| `npm run dev`     | Дев-сервер с hot reload                                      |
-| `npm run build`   | Продакшн-сборка в `.svelte-kit/cloudflare`                   |
-| `npm run preview` | Локальный запуск собранного сайта через Wrangler (порт 4173) |
-| `npm run check`   | Проверка типов (svelte-check)                                |
-| `npm run gen`     | Перегенерировать типы после изменения `wrangler.jsonc`       |
-| `npm run format`  | Отформатировать код Prettier                                 |
-| `npm run lint`    | Проверить форматирование                                     |
+| Command           | What it does                                         |
+| ----------------- | ---------------------------------------------------- |
+| `npm run dev`     | Dev server with hot reload                           |
+| `npm run build`   | Production build into `.svelte-kit/cloudflare`       |
+| `npm run preview` | Run the built site locally with Wrangler (port 4173) |
+| `npm run check`   | Type check (svelte-check)                            |
+| `npm run gen`     | Regenerate types after changing `wrangler.jsonc`     |
+| `npm run format`  | Format code with Prettier                            |
+| `npm run lint`    | Check formatting                                     |
 
-## Структура
+## Structure
 
 ```
 src/
-  app.css               глобальные стили, цвета, кнопки, сетка секций
-  app.html              HTML-шаблон
+  app.css               global styles, colors, buttons, section grid
+  app.html              HTML template
   lib/
-    content.ts          ВЕСЬ текст сайта: hero, услуги, шаги, продукты, отзывы, контакты
-    index.ts            реэкспорт (импорт через '#lib')
-    assets/favicon.svg  иконка
+    content.ts          ALL site copy: hero, services, steps, products, testimonials, contacts
+    index.ts            re-exports (import via '#lib')
+    assets/favicon.svg  favicon
   routes/
-    +layout.svelte      шрифт, глобальные стили, <title> и description
-    +page.svelte        разметка и стили всех секций лендинга
-static/                 файлы, которые отдаются как есть (robots.txt, картинки)
-wrangler.jsonc          конфиг Cloudflare Workers
+    +layout.svelte      font, global styles, <title> and description
+    +page.svelte        markup and styles for every landing section
+static/                 files served as is (robots.txt, images)
+wrangler.jsonc          Cloudflare Workers config
 ```
 
-## Как менять контент
+## Editing content
 
-Тексты не нужно искать в разметке: всё лежит в `src/lib/content.ts`.
+You don't need to hunt for copy in the markup: all of it lives in `src/lib/content.ts`.
 
-- `site`: название, email, ссылка на Telegram
-- `hero`: подзаголовок, главный заголовок, описание
-- `clients`: список клиентов для полоски логотипов
-- `services`: карточки услуг (заголовок, текст, теги, градиент)
-- `steps`: шаги «Как мы работаем»
-- `products`: продукты в разделе Labs
-- `testimonials`: отзывы (цитата, имя, роль, результат)
+- `site`: name, email, Telegram link
+- `hero`: eyebrow, main headline, description
+- `clients`: client list for the logo strip
+- `services`: service cards (title, text, tags, gradient)
+- `steps`: "How we work" steps
+- `products`: products in the Labs section
+- `testimonials`: testimonials (quote, name, role, result)
 
-## Что ещё заменить (TODO)
+## Still to replace (TODO)
 
-- [ ] Реальный email и Telegram в `site`
-- [ ] Реальные клиенты в `clients` (лучше логотипы SVG в `static/logos/`)
-- [ ] Реальные отзывы в `testimonials`, с цифрами в поле `result`
-- [ ] Названия и описания продуктов в `products`
-- [ ] Open Graph картинка и мета-теги для соцсетей
-- [ ] Форма заявки (например, через SvelteKit form action + Telegram-бот или email)
-- [ ] Аналитика (Cloudflare Web Analytics)
+- [ ] Real email and Telegram in `site`
+- [ ] Real clients in `clients` (ideally SVG logos in `static/logos/`)
+- [ ] Real testimonials in `testimonials`, with numbers in the `result` field
+- [ ] Product names and descriptions in `products`
+- [ ] Open Graph image and social meta tags
+- [ ] Contact form (e.g. a SvelteKit form action + Telegram bot or email)
+- [ ] Analytics (Cloudflare Web Analytics)
 
-## Дизайн
+## Design
 
-Ориентир: стиль ElevenLabs. Белый фон, крупная чёрная типографика с плотным
-межбуквенным интервалом, много воздуха. Цвет только в мягких пастельных
-градиентах (лаванда, розовый, персик, голубой, мятный). Основные переменные
-в `src/app.css` (`--fg`, `--muted`, `--line`, `--soft`, `--radius`).
+Reference: ElevenLabs style. White background, large black type with tight
+letter spacing, lots of whitespace. Color appears only in soft pastel
+gradients (lavender, pink, peach, light blue, mint). The main variables
+are in `src/app.css` (`--fg`, `--muted`, `--line`, `--soft`, `--radius`).
 
-## Деплой на Cloudflare
+## Deploying to Cloudflare
 
-Вариант 1, из терминала:
+Option 1, from the terminal:
 
 ```bash
 npx wrangler login
@@ -88,8 +88,8 @@ npm run build
 npx wrangler deploy
 ```
 
-Сайт появится на `https://yovellabs.<ваш-аккаунт>.workers.dev`. Свой домен
-подключается в Cloudflare Dashboard → Workers & Pages → yovellabs → Settings → Domains & Routes.
+The site will be available at `https://yovellabs.<your-account>.workers.dev`. To add a custom
+domain, go to Cloudflare Dashboard → Workers & Pages → yovellabs → Settings → Domains & Routes.
 
-Вариант 2, автодеплой из GitHub: Cloudflare Dashboard → Workers & Pages → Create →
+Option 2, auto-deploy from GitHub: Cloudflare Dashboard → Workers & Pages → Create →
 Import a repository. Build command: `npm run build`, deploy command: `npx wrangler deploy`.
