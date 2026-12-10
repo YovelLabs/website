@@ -9,6 +9,9 @@ export const site = {
 	title: 'YovelLabs: AI agents and automation for your business',
 	// one line under the name on the link preview picture (static/og-image.png)
 	tagline: 'AI that works for you, built on your own data.',
+	// Cloudflare Web Analytics site token (Web Analytics → the site → Manage site); it is
+	// public, it ends up in the page anyway. Empty means no analytics.
+	analyticsToken: '46437560c5da44658ae65c1b8d5396be',
 	description:
 		'YovelLabs builds AI agents, end-to-end automation and a Second Brain for your company, all on your own data. Get in touch by email.'
 };

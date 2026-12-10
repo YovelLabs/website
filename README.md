@@ -66,10 +66,6 @@ You don't need to hunt for copy in the markup: all of it lives in `src/lib/conte
 - `intro`: the short text about the studio
 - `services`: the "What we build" label and the list of services
 
-## Still to replace (TODO)
-
-- [ ] Analytics (Cloudflare Web Analytics)
-
 ## Design
 
 Minimal, one screen. The layout idea comes from [Orbit by Linear](https://orbit.linear.app/),
@@ -130,6 +126,14 @@ one with Chrome (macOS path):
 
 Reduced motion makes the ring draw one still frame, so the picture is the same every
 time. Add `--force-dark-mode` for the dark version.
+
+## Analytics
+
+Cloudflare Web Analytics: no cookies, so no consent banner. The layout adds its script
+when `site.analyticsToken` in `content.ts` is set, and never in `pnpm run dev`. The token
+is in Cloudflare Dashboard → Web Analytics → the site → Manage site; set the site to
+"Enable with JS Snippet installation" there, so Cloudflare doesn't inject a second copy
+and count every visit twice.
 
 ## Deploying to Cloudflare
 

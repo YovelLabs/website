@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '@fontsource-variable/inter';
 	import '../app.css';
+	import { dev } from '$app/env';
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import { site } from '#lib';
@@ -28,6 +29,14 @@
 		JSON.stringify(organization).replace(/</g, '\\u003c') +
 		'</' +
 		'script>';
+
+	// Cloudflare Web Analytics: cookie-free visit counting, only on the live site
+	const analytics =
+		site.analyticsToken && !dev
+			? '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" ' +
+				`data-cf-beacon='${JSON.stringify({ token: site.analyticsToken })}'></` +
+				'script>'
+			: '';
 </script>
 
 <svelte:head>
@@ -61,6 +70,7 @@
 	<meta name="twitter:card" content="summary_large_image" />
 
 	{@html jsonLd}
+	{@html analytics}
 </svelte:head>
 
 {@render children()}
