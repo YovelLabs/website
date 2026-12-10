@@ -6,7 +6,7 @@ export const site = {
 	url: 'https://yovellabs.com',
 	email: 'hello@yovellabs.com',
 	// the headline in search results and link previews: the name plus what we do, under ~60 chars
-	title: 'YovelLabs: AI agents and automation on your own data',
+	title: 'YovelLabs: AI agents and automation for your business',
 	// one line under the name on the link preview picture (static/og-image.png)
 	tagline: 'AI that works for you, built on your own data.',
 	description:
