@@ -2,6 +2,8 @@
 
 export const site = {
 	name: 'YovelLabs',
+	// the main address: www and agency.yovellabs.com serve the same site and point here
+	url: 'https://yovellabs.com',
 	email: 'hello@yovellabs.com', // TODO: real address
 	title: 'YovelLabs',
 	description:

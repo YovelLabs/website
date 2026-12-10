@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '@fontsource-variable/inter';
 	import '../app.css';
+	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 	import { site } from '#lib';
 	import type { LayoutProps } from './$types';
@@ -19,6 +20,9 @@
 	<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
 	<title>{site.title}</title>
 	<meta name="description" content={site.description} />
+	<!-- the same site is also served on www and agency.yovellabs.com: this tells search
+	     engines to index only the main address, so they don't count duplicates -->
+	<link rel="canonical" href={new URL(page.url.pathname, site.url).href} />
 </svelte:head>
 
 {@render children()}

@@ -45,7 +45,7 @@ src/
     LightRing.svelte    the animated ring of light (canvas)
     assets/favicon.svg  favicon: "YL" in Inter Bold, black on white
   routes/
-    +layout.svelte      font, global styles, <title> and description
+    +layout.svelte      font, global styles, <title>, description and canonical link
     +page.svelte        the page: markup, styles and the typing effect
 static/                 files served as is: robots.txt (points to the sitemap),
                         sitemap.xml (one <url> per page, on https://yovellabs.com),
@@ -58,7 +58,7 @@ wrangler.jsonc          Cloudflare Workers config
 
 You don't need to hunt for copy in the markup: all of it lives in `src/lib/content.ts`.
 
-- `site`: name, email, page `<title>` and meta description
+- `site`: name, main address (`url`), email, page `<title>` and meta description
 - `intro`: the short text about the studio
 - `services`: the "What we build" label and the list of services
 
@@ -98,6 +98,12 @@ The main variables are in `src/app.css` (`--fg`, `--muted`, `--bg`, `--container
 `--mono`); the dark theme overrides the colors in a `prefers-color-scheme: dark` block
 there. The ring's colors, number of loops and motion are constants at the top of
 `src/lib/LightRing.svelte`.
+
+## Domains
+
+The Worker answers on yovellabs.com, www.yovellabs.com and agency.yovellabs.com. Every
+page has a canonical link to the same path on `site.url` (https://yovellabs.com), so
+search engines index only the main address and don't flag the others as duplicates.
 
 ## Deploying to Cloudflare
 
