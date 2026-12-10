@@ -166,7 +166,7 @@
 		margin-left: 2px;
 		vertical-align: -0.2em;
 		border-radius: 1px;
-		background: linear-gradient(180deg, var(--accent-from), var(--accent-to));
+		background: var(--fg);
 		animation: blink 1.1s steps(1) infinite;
 	}
 	.typing .cursor {

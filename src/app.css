@@ -4,9 +4,6 @@
 	--bg: #ffffff;
 	--container: 960px;
 	--mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-	/* cursor gradient, taken from the light ring's spectrum */
-	--accent-from: #8f6bff;
-	--accent-to: #ff5fc8;
 	font-family:
 		'Inter Variable',
 		system-ui,

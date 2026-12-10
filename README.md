@@ -37,7 +37,7 @@ pnpm run dev       # http://localhost:5173
 
 ```
 src/
-  app.css               design tokens (colors, cursor gradient, fonts) and resets
+  app.css               design tokens (colors, fonts) and resets
   app.html              HTML template (adds the `js` class the typing effect relies on)
   lib/
     content.ts          ALL site copy: name, email, intro, services, contact
@@ -84,14 +84,14 @@ the ring of light from voice-assistant UIs like [Voice ring](https://libraries.d
   While the intro is being typed the ring "speaks" and moves more, then it calms down.
   On upright screens (phones, tablets) the ring is centred on the top edge instead, so
   its lower half hangs over the page like an arch, and the text starts below it.
-- Terminal effect: the intro is typed out once and a gradient block cursor keeps
+- Terminal effect: the intro is typed out once and a black block cursor keeps
   blinking after it. The server renders the full text, so it works without JS and
   stays readable by screen readers and search engines.
 - With "reduce motion" turned on in the OS, nothing moves: the text appears at once.
 
 The main variables are in `src/app.css` (`--fg`, `--muted`, `--bg`, `--container`,
-`--mono` and the cursor gradient `--accent-from`, `--accent-to`). The ring's colors,
-number of loops and motion are constants at the top of `src/lib/LightRing.svelte`.
+`--mono`). The ring's colors, number of loops and motion are constants at the top of
+`src/lib/LightRing.svelte`.
 
 ## Deploying to Cloudflare
 
