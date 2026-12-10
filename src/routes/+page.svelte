@@ -185,8 +185,8 @@
 		align-items: center;
 		gap: 10px;
 		height: 40px;
-		padding: 0 16px;
-		border-radius: 6px;
+		padding: 0 18px;
+		border-radius: 999px;
 		background: var(--fg);
 		color: var(--bg);
 		font-weight: 500;
