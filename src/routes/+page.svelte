@@ -134,7 +134,7 @@
 	}
 
 	h1 {
-		font-size: clamp(40px, 6vw, 56px);
+		font-size: clamp(44px, 7vw, 68px);
 		font-weight: 600;
 		line-height: 1;
 		letter-spacing: -0.045em;
@@ -143,9 +143,9 @@
 	/* Intro with the typing effect */
 	.intro {
 		position: relative;
-		max-width: 34em;
-		margin-top: 20px;
-		font-size: 17px;
+		max-width: 30em;
+		margin-top: 24px;
+		font-size: 20px;
 		line-height: 1.5;
 	}
 	.ghost {
@@ -187,7 +187,7 @@
 	.list {
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: 8px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -200,7 +200,7 @@
 
 	.mono {
 		font-family: var(--mono);
-		font-size: 12px;
+		font-size: 13px;
 		letter-spacing: 0.02em;
 		color: var(--muted);
 	}
@@ -215,8 +215,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
-		height: 40px;
-		padding: 0 18px;
+		height: 44px;
+		padding: 0 20px;
 		border-radius: 999px;
 		background: var(--fg);
 		color: var(--bg);
