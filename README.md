@@ -68,8 +68,6 @@ You don't need to hunt for copy in the markup: all of it lives in `src/lib/conte
 
 ## Still to replace (TODO)
 
-- [ ] Real email in `site.email`
-- [ ] Open Graph image and social meta tags
 - [ ] Analytics (Cloudflare Web Analytics)
 
 ## Design

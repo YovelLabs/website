@@ -2,10 +2,11 @@
 
 export const site = {
 	name: 'YovelLabs',
-	// the main address: www and agency.yovellabs.com serve the same site and point here
+	// the main address: www and agency.yovellabs.com redirect here (Cloudflare Redirect Rules)
 	url: 'https://yovellabs.com',
-	email: 'hello@yovellabs.com', // TODO: real address
-	title: 'YovelLabs',
+	email: 'hello@yovellabs.com',
+	// the headline in search results and link previews: the name plus what we do, under ~60 chars
+	title: 'YovelLabs: AI agents and automation on your own data',
 	// one line under the name on the link preview picture (static/og-image.png)
 	tagline: 'AI that works for you, built on your own data.',
 	description:
