@@ -12,25 +12,25 @@ Website of YovelLabs, a studio for AI and automation for business. The site is i
 
 ## Quick start
 
-Requires Node.js 22+.
+Requires Node.js 22+ and pnpm (the version is pinned in the `packageManager` field of `package.json`).
 
 ```bash
-npm install
-npm run gen        # generate Cloudflare types (worker-configuration.d.ts)
-npm run dev        # http://localhost:5173
+pnpm install
+pnpm run gen       # generate Cloudflare types (worker-configuration.d.ts)
+pnpm run dev       # http://localhost:5173
 ```
 
 ## Scripts
 
-| Command           | What it does                                         |
-| ----------------- | ---------------------------------------------------- |
-| `npm run dev`     | Dev server with hot reload                           |
-| `npm run build`   | Production build into `.svelte-kit/cloudflare`       |
-| `npm run preview` | Run the built site locally with Wrangler (port 4173) |
-| `npm run check`   | Type check (svelte-check)                            |
-| `npm run gen`     | Regenerate types after changing `wrangler.jsonc`     |
-| `npm run format`  | Format code with Prettier                            |
-| `npm run lint`    | Check formatting                                     |
+| Command            | What it does                                         |
+| ------------------ | ---------------------------------------------------- |
+| `pnpm run dev`     | Dev server with hot reload                           |
+| `pnpm run build`   | Production build into `.svelte-kit/cloudflare`       |
+| `pnpm run preview` | Run the built site locally with Wrangler (port 4173) |
+| `pnpm run check`   | Type check (svelte-check)                            |
+| `pnpm run gen`     | Regenerate types after changing `wrangler.jsonc`     |
+| `pnpm run format`  | Format code with Prettier                            |
+| `pnpm run lint`    | Check formatting                                     |
 
 ## Structure
 
@@ -83,13 +83,13 @@ are in `src/app.css` (`--fg`, `--muted`, `--line`, `--soft`, `--radius`).
 Option 1, from the terminal:
 
 ```bash
-npx wrangler login
-npm run build
-npx wrangler deploy
+pnpm exec wrangler login
+pnpm run build
+pnpm exec wrangler deploy
 ```
 
 The site will be available at `https://yovellabs.<your-account>.workers.dev`. To add a custom
 domain, go to Cloudflare Dashboard → Workers & Pages → yovellabs → Settings → Domains & Routes.
 
 Option 2, auto-deploy from GitHub: Cloudflare Dashboard → Workers & Pages → Create →
-Import a repository. Build command: `npm run build`, deploy command: `npx wrangler deploy`.
+Import a repository. Build command: `pnpm run build`, deploy command: `pnpm exec wrangler deploy`.
