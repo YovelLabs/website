@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { site, intro, services } from '#lib';
-	import LightRing from '#lib/LightRing.svelte';
+	import LightRing, { INNER_REACH, OUTER_REACH } from '#lib/LightRing.svelte';
 
 	const year = new Date().getFullYear();
 	const mailto = `mailto:${site.email}`;
@@ -40,17 +40,61 @@
 		});
 		return () => cancelAnimationFrame(frame);
 	});
+
+	// On tall screens the ring sits in the middle of the screen, behind the text: an oval,
+	// twice as wide as tall, its sides running off the screen. It is as tall as the visible
+	// screen allows (phone browsers keep a good part of it for their bars), but never so
+	// small that its loops would cross the text block (card and footer). There the ring
+	// stays idle while the intro is typed, so its loops keep that distance.
+	const GAP = 16; // between the text and the loops, for the glow
+	const EDGE = 20; // between the loops and the top and bottom of the screen
+	const STRETCH = 2; // the oval's width to height
+
+	let sky: HTMLDivElement;
+	let card: HTMLDivElement;
+	let footer: HTMLElement;
+	let tallScreen = $state(false);
+
+	onMount(() => {
+		const tall = matchMedia('(max-aspect-ratio: 1/1)');
+		const fit = () => {
+			tallScreen = tall.matches;
+			if (!tall.matches) return sky.style.removeProperty('--ring');
+			const boxes = [card, footer].map((el) => el.getBoundingClientRect());
+			const cx = sky.clientWidth / 2;
+			const cy = sky.clientHeight / 2 - scrollY;
+			// half the size of the space to keep clear: the text block around the centre
+			const dx = Math.max(...boxes.map((b) => Math.max(cx - b.left, b.right - cx))) + GAP;
+			const dy = Math.max(...boxes.map((b) => Math.max(cy - b.top, b.bottom - cy))) + GAP;
+
+			// The inner edge of the loops is an ellipse: `inner` from the centre up and down,
+			// STRETCH times that sideways. The text fits inside it when its corner does.
+			const fits = ((sky.clientHeight / 2 - EDGE) / OUTER_REACH) * INNER_REACH;
+			const inner = Math.max(fits, Math.hypot(dx / STRETCH, dy));
+			sky.style.setProperty('--ring', `${Math.round((inner / INNER_REACH) * STRETCH)}px`);
+		};
+		const observer = new ResizeObserver(fit);
+		for (const el of [sky, card, footer]) observer.observe(el);
+		tall.addEventListener('change', fit);
+		fit(); // right away, so the ring never starts out "speaking" on a tall screen
+		return () => {
+			observer.disconnect();
+			tall.removeEventListener('change', fit);
+		};
+	});
 </script>
 
-<!-- a page-sized ring centred on the right edge, so only its left half shows;
-     it "speaks" while the intro is being typed -->
-<div class="sky">
-	<div class="visual"><LightRing active={typing} /></div>
+<!-- a page-sized ring centred on the right edge, so only its left half shows; it "speaks"
+     while the intro is being typed. On tall screens it sits in the middle, around the text. -->
+<div class="sky" bind:this={sky}>
+	<div class="visual">
+		<LightRing active={typing && !tallScreen} aspect={tallScreen ? STRETCH : 1} />
+	</div>
 </div>
 
 <div class="page">
 	<main class="hero">
-		<div class="card">
+		<div class="card" bind:this={card}>
 			<header>
 				<h1>{site.name}</h1>
 				<!-- the transparent copy keeps the paragraph's size and stays readable
@@ -78,7 +122,7 @@
 		</div>
 	</main>
 
-	<footer class="mono">© {year} {site.name}</footer>
+	<footer class="mono" bind:this={footer}>© {year} {site.name}</footer>
 </div>
 
 <style>
@@ -106,21 +150,25 @@
 		padding-block: 48px 24px;
 	}
 
-	/* tall screens (phones, tablets upright): the ring is centred on the top edge instead,
-	   so its lower half hangs over the page like an arch, and the text starts below it */
+	/* tall screens (phones, tablets upright): the ring sits in the middle of the screen,
+	   wider than it, and goes around the text: the script sets --ring (and the ring's
+	   shape) from the text block and the screen height. The footer follows the text, so
+	   the whole block stays compact. */
 	@media (max-aspect-ratio: 1/1) {
+		/* the ring fades out toward the top and bottom of the screen, instead of being cut
+		   off there by a straight edge (phone browsers keep their bars there) */
 		.sky {
-			--ring: min(120vw, 640px);
+			mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent);
 		}
 		.visual {
-			top: 0;
 			right: auto;
 			left: 50%;
-			width: var(--ring);
+			width: var(--ring, min(250vw, 130svh));
 			transform: translate(-50%, -50%);
 		}
 		.page {
-			padding-top: calc(min(120vw, 640px) * 0.36 + 16px);
+			grid-template-rows: auto auto;
+			align-content: center;
 		}
 	}
 	.hero {
@@ -217,6 +265,41 @@
 
 	footer {
 		padding-top: 48px;
+	}
+
+	/* phones upright: smaller text, so the block fits inside a ring that still shows */
+	@media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+		.card {
+			gap: 20px;
+		}
+		h1 {
+			font-size: 30px;
+		}
+		.intro {
+			margin-top: 10px;
+			font-size: 15px;
+			line-height: 1.45;
+		}
+		h2 {
+			margin-bottom: 6px;
+		}
+		h2,
+		.list {
+			font-size: 14px;
+			line-height: 1.4;
+		}
+		.list {
+			gap: 4px;
+		}
+		.list li {
+			gap: 12px;
+		}
+		.mono {
+			font-size: 11px;
+		}
+		footer {
+			padding-top: 20px;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

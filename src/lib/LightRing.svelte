@@ -2,12 +2,23 @@
 	A ring of light: a few wobbly loops drawn like neon tubes, with a spectrum
 	gradient along the ring, a thin white core with travelling glints, a soft glow
 	right around the lines and a wide halo behind. `active` makes the loops move
-	more, as if the ring is speaking; otherwise it idles quietly.
+	more, as if the ring is speaking; otherwise it idles quietly. `aspect` (width
+	to height) above 1 stretches the ring sideways into an oval; the lines keep
+	their width.
 -->
+<script module lang="ts">
+	// How close to the centre and how far from it the loops go while idle (not `active`), as
+	// a share of the ring's height, measured over a couple of minutes of motion (0.246 and
+	// 0.366, rounded outward). Text kept inside INNER_REACH is never crossed by a line.
+	// Speaking, they go from 0.22 to 0.4. An oval ring is stretched sideways by `aspect`.
+	export const INNER_REACH = 0.24;
+	export const OUTER_REACH = 0.37;
+</script>
+
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	let { active = false }: { active?: boolean } = $props();
+	let { active = false, aspect = 1 }: { active?: boolean; aspect?: number } = $props();
 
 	let wrap: HTMLDivElement;
 	let ringCanvas: HTMLCanvasElement;
@@ -21,6 +32,9 @@
 	const SPECTRUM = ['#ff5fc8', '#ff9f6b', '#ff6fd0', '#8f6bff', '#45b4ff', '#a86bff', '#ff5fc8'];
 	// the white core of each line: bright glints that travel around the ring
 	const GLINTS = [0.85, 0.15, 0.7, 0.1, 0.85].map((a) => `rgb(255 255 255 / ${a})`);
+	// most pixels per canvas side: a huge ring (on phones) stays light on memory, while
+	// desktop rings (up to about 1500px) keep their full resolution
+	const MAX_CANVAS = 3072;
 
 	onMount(() => {
 		const ring = ringCanvas.getContext('2d');
@@ -29,15 +43,18 @@
 		if (!ring || !glow || !halo) return;
 
 		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// size: the ring's height, which sets its radius and line widths; a wider box
+		// (width > size) stretches it sideways
 		let size = 0;
+		let width = 0;
 		let dpr = 1;
 		let level = active ? 1 : 0.3; // how "loud" the ring is, eased toward its target
 
 		const gradient = (ctx: CanvasRenderingContext2D, colors: string[], turn: number) => {
 			const g =
 				typeof ctx.createConicGradient === 'function'
-					? ctx.createConicGradient(turn, size / 2, size / 2)
-					: ctx.createLinearGradient(0, 0, size, size);
+					? ctx.createConicGradient(turn, width / 2, size / 2)
+					: ctx.createLinearGradient(0, 0, width, size);
 			colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
 			return g;
 		};
@@ -56,7 +73,9 @@
 		};
 
 		const loops = (t: number) => {
-			const c = size / 2;
+			const cx = width / 2;
+			const cy = size / 2;
+			const stretch = width / size;
 			const radius = size * 0.34;
 			const amp = 0.025 + 0.045 * level;
 			const drift = size * 0.014 * level;
@@ -66,8 +85,8 @@
 				const path = new Path2D();
 				const tilt = (k * Math.PI) / LOOPS + t * (0.12 + k * 0.025);
 				const squash = 0.86 + 0.08 * Math.sin(t * 0.5 + k * 1.3);
-				const ox = c + Math.sin(t * 0.7 + k * 2.1) * drift;
-				const oy = c + Math.cos(t * 0.6 + k * 1.7) * drift;
+				const ox = Math.sin(t * 0.7 + k * 2.1) * drift;
+				const oy = Math.cos(t * 0.6 + k * 1.7) * drift;
 				const cos = Math.cos(tilt);
 				const sin = Math.sin(tilt);
 
@@ -78,8 +97,9 @@
 					const r = radius * (1 + amp * wobble);
 					const x = r * Math.cos(a);
 					const y = r * Math.sin(a) * squash;
-					const px = ox + x * cos - y * sin;
-					const py = oy + x * sin + y * cos;
+					// the whole loop, drift included, is stretched sideways
+					const px = cx + (ox + x * cos - y * sin) * stretch;
+					const py = cy + oy + x * sin + y * cos;
 					if (i === 0) path.moveTo(px, py);
 					else path.lineTo(px, py);
 				}
@@ -99,7 +119,7 @@
 
 			for (const ctx of [halo, glow, ring]) {
 				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-				ctx.clearRect(0, 0, size, size);
+				ctx.clearRect(0, 0, width, size);
 			}
 			stroke(halo, paths, 12 * w, 0.45, gradient(halo, SPECTRUM, turn));
 			stroke(glow, paths, 6 * w, 0.9, gradient(glow, SPECTRUM, turn));
@@ -112,11 +132,13 @@
 		const lineScale = () => Math.min(Math.max(size / 340, 0.55), 1.6);
 
 		const resize = () => {
-			size = wrap.clientWidth;
-			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			width = wrap.clientWidth;
+			size = wrap.clientHeight;
+			dpr = Math.min(window.devicePixelRatio || 1, 2, MAX_CANVAS / Math.max(width, size, 1));
 			wrap.style.setProperty('--w', String(lineScale()));
 			for (const canvas of [ringCanvas, glowCanvas, haloCanvas]) {
-				canvas.width = canvas.height = Math.round(size * dpr);
+				canvas.width = Math.round(width * dpr);
+				canvas.height = Math.round(size * dpr);
 			}
 			if (still) draw(0);
 		};
@@ -137,7 +159,7 @@
 	});
 </script>
 
-<div class="light-ring" bind:this={wrap} aria-hidden="true">
+<div class="light-ring" style:aspect-ratio={aspect} bind:this={wrap} aria-hidden="true">
 	<canvas class="halo" bind:this={haloCanvas}></canvas>
 	<canvas class="glow" bind:this={glowCanvas}></canvas>
 	<canvas bind:this={ringCanvas}></canvas>

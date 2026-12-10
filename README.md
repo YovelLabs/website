@@ -85,8 +85,14 @@ the ring of light from voice-assistant UIs like [Voice ring](https://libraries.d
   around it, a soft glow right around the lines and a wide halo behind. The lines stay
   fine however big the ring gets.
   While the intro is being typed the ring "speaks" and moves more, then it calms down.
-  On upright screens (phones, tablets) the ring is centred on the top edge instead, so
-  its lower half hangs over the page like an arch, and the text starts below it.
+  On upright screens (phones, tablets) the ring sits in the middle of the screen instead
+  and goes around the text: the page measures the text block (with the footer, which
+  follows the text there) and sizes the ring so its loops never cross it. There the ring
+  is an oval, twice as wide as tall, its sides running off the screen, and as tall as
+  the part of the screen the browser leaves visible. Toward the top and bottom of that
+  part the ring fades out, so the browser's bars never cut it off with a straight edge.
+  There it does not "speak", as its loops would come closer to the text. On phones the
+  text is smaller, to leave the ring room.
 - Terminal effect: the intro is typed out once and a block cursor in the text color
   keeps blinking after it. The server renders the full text, so it works without JS
   and stays readable by screen readers and search engines.
