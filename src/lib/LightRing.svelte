@@ -107,8 +107,9 @@
 			stroke(ring, paths, 1.6 * w, 1, gradient(ring, GLINTS, -t * 0.4));
 		};
 
-		// line widths and blurs are tuned for a 340px ring
-		const lineScale = () => Math.max(size / 340, 0.55);
+		// line widths and blurs are tuned for a 340px ring; on a big ring they grow
+		// only so far, so the lines stay fine instead of turning into thick tubes
+		const lineScale = () => Math.min(Math.max(size / 340, 0.55), 1.6);
 
 		const resize = () => {
 			size = wrap.clientWidth;

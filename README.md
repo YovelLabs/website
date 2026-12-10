@@ -76,12 +76,14 @@ the ring of light from voice-assistant UIs like [Voice ring](https://libraries.d
   Three evenly spaced groups answer who we are, what we do and how to get in touch.
   No lines or boxes.
 - The name is the only large element; monospace is used for secondary details.
-- A ring of light sits to the right of the text: four wobbly loops drawn like neon
-  tubes, with a spectrum gradient along the ring (pink, peach, violet, blue), a thin
-  white core with glints travelling around it, a soft glow right around the lines and
-  a wide halo behind.
+- A page-sized ring of light sits behind the page, centred on its right edge, so only its
+  left half shows. Four wobbly loops are drawn like neon tubes, with a spectrum gradient
+  along the ring (pink, peach, violet, blue), a thin white core with glints travelling
+  around it, a soft glow right around the lines and a wide halo behind. The lines stay
+  fine however big the ring gets.
   While the intro is being typed the ring "speaks" and moves more, then it calms down.
-  On phones it moves above the name.
+  On upright screens (phones, tablets) the ring is centred on the top edge instead, so
+  its lower half hangs over the page like an arch, and the text starts below it.
 - Terminal effect: the intro is typed out once and a gradient block cursor keeps
   blinking after it. The server renders the full text, so it works without JS and
   stays readable by screen readers and search engines.

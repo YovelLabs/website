@@ -42,6 +42,12 @@
 	});
 </script>
 
+<!-- a page-sized ring centred on the right edge, so only its left half shows;
+     it "speaks" while the intro is being typed -->
+<div class="sky">
+	<div class="visual"><LightRing active={typing} /></div>
+</div>
+
 <div class="page">
 	<main class="hero">
 		<div class="card">
@@ -71,16 +77,27 @@
 				<a class="mono email" href={mailto}>{site.email}</a>
 			</div>
 		</div>
-
-		<!-- the ring "speaks" while the intro is being typed -->
-		<div class="visual"><LightRing active={typing} /></div>
 	</main>
 
 	<footer class="mono">© {year} {site.name}</footer>
 </div>
 
 <style>
-	/* A wide centered container: the text on its left edge, the ring on the right. */
+	.sky {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	.visual {
+		position: absolute;
+		top: 50%;
+		right: 0;
+		width: min(115svh, 130vw);
+		transform: translate(50%, -50%);
+	}
+	/* A wide centered container, everything on its left edge. */
 	.page {
 		display: grid;
 		grid-template-rows: 1fr auto;
@@ -89,12 +106,26 @@
 		margin-inline: auto;
 		padding-block: 48px 24px;
 	}
+
+	/* tall screens (phones, tablets upright): the ring is centred on the top edge instead,
+	   so its lower half hangs over the page like an arch, and the text starts below it */
+	@media (max-aspect-ratio: 1/1) {
+		.sky {
+			--ring: min(120vw, 640px);
+		}
+		.visual {
+			top: 0;
+			right: auto;
+			left: 50%;
+			width: var(--ring);
+			transform: translate(-50%, -50%);
+		}
+		.page {
+			padding-top: calc(min(120vw, 640px) * 0.36 + 16px);
+		}
+	}
 	.hero {
 		align-self: center;
-		display: grid;
-		grid-template-columns: 1fr auto;
-		align-items: center;
-		gap: 48px;
 	}
 	.card {
 		display: flex;
@@ -214,23 +245,8 @@
 		color: var(--fg);
 	}
 
-	.visual {
-		width: clamp(220px, 28vw, 340px);
-	}
-
 	footer {
 		padding-top: 48px;
-	}
-
-	@media (max-width: 720px) {
-		.hero {
-			grid-template-columns: 1fr;
-			gap: 32px;
-		}
-		.visual {
-			order: -1;
-			width: 112px;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
