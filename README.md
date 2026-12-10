@@ -47,7 +47,9 @@ src/
   routes/
     +layout.svelte      font, global styles, <title> and description
     +page.svelte        the page: markup, styles and the typing effect
-static/                 files served as is: robots.txt, favicon-32.png (Safari tabs),
+static/                 files served as is: robots.txt (points to the sitemap),
+                        sitemap.xml (one <url> per page, on https://yovellabs.com),
+                        favicon-32.png (Safari tabs),
                         apple-touch-icon.png (iPhone home screen, 180×180)
 wrangler.jsonc          Cloudflare Workers config
 ```
