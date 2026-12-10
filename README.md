@@ -43,11 +43,12 @@ src/
     content.ts          ALL site copy: name, email, intro, services, contact
     index.ts            re-exports (import via '#lib')
     LightRing.svelte    the animated ring of light (canvas)
-    assets/favicon.svg  favicon
+    assets/favicon.svg  favicon: "YL" in Inter Bold, black on white
   routes/
     +layout.svelte      font, global styles, <title> and description
     +page.svelte        the page: markup, styles and the typing effect
-static/                 files served as is (robots.txt)
+static/                 files served as is: robots.txt, favicon-32.png (Safari tabs),
+                        apple-touch-icon.png (iPhone home screen, 180×180)
 wrangler.jsonc          Cloudflare Workers config
 ```
 
