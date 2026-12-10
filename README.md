@@ -83,7 +83,8 @@ the ring of light from voice-assistant UIs like [Voice ring](https://libraries.d
   left half shows. Four wobbly loops are drawn like neon tubes, with a spectrum gradient
   along the ring (pink, peach, violet, blue), a thin white core with glints travelling
   around it, a soft glow right around the lines and a wide halo behind. The lines stay
-  fine however big the ring gets.
+  fine however big the ring gets, and only the part of the ring on the screen is drawn,
+  so a ring that runs far off the screen costs no more than the screen itself.
   While the intro is being typed the ring "speaks" and moves more, then it calms down.
   On upright screens (phones, tablets) the ring sits in the middle of the screen instead
   and goes around the text: the page measures the text block (with the footer, which

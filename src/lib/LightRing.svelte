@@ -4,7 +4,8 @@
 	right around the lines and a wide halo behind. `active` makes the loops move
 	more, as if the ring is speaking; otherwise it idles quietly. `aspect` (width
 	to height) above 1 stretches the ring sideways into an oval; the lines keep
-	their width.
+	their width. Only the part of the ring that is on the screen is drawn, so a
+	ring that runs far off the screen costs no more than the screen itself.
 -->
 <script module lang="ts">
 	// How close to the centre and how far from it the loops go while idle (not `active`), as
@@ -32,8 +33,7 @@
 	const SPECTRUM = ['#ff5fc8', '#ff9f6b', '#ff6fd0', '#8f6bff', '#45b4ff', '#a86bff', '#ff5fc8'];
 	// the white core of each line: bright glints that travel around the ring
 	const GLINTS = [0.85, 0.15, 0.7, 0.1, 0.85].map((a) => `rgb(255 255 255 / ${a})`);
-	// most pixels per canvas side: a huge ring (on phones) stays light on memory, while
-	// desktop rings (up to about 1500px) keep their full resolution
+	// most pixels per canvas side, a safety cap: a canvas covers at most the screen
 	const MAX_CANVAS = 3072;
 
 	onMount(() => {
@@ -48,6 +48,8 @@
 		let size = 0;
 		let width = 0;
 		let dpr = 1;
+		// the part of the box the canvases cover, in the box's own coordinates
+		let area = { x: 0, y: 0, w: 0, h: 0 };
 		let level = active ? 1 : 0.3; // how "loud" the ring is, eased toward its target
 
 		const gradient = (ctx: CanvasRenderingContext2D, colors: string[], turn: number) => {
@@ -113,13 +115,16 @@
 		// then the crisp line: spectrum colour with white glints on top.
 		const draw = (t: number) => {
 			level += ((active ? 1 : 0.3) - level) * 0.03;
+			if (!area.w || !area.h) return;
 			const paths = loops(t);
 			const w = lineScale();
 			const turn = t * 0.25;
 
 			for (const ctx of [halo, glow, ring]) {
-				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-				ctx.clearRect(0, 0, width, size);
+				ctx.setTransform(1, 0, 0, 1, 0, 0);
+				ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+				// draw in the box's coordinates, shifted to the part the canvas covers
+				ctx.setTransform(dpr, 0, 0, dpr, -area.x * dpr, -area.y * dpr);
 			}
 			stroke(halo, paths, 12 * w, 0.45, gradient(halo, SPECTRUM, turn));
 			stroke(glow, paths, 6 * w, 0.9, gradient(glow, SPECTRUM, turn));
@@ -134,19 +139,41 @@
 		const resize = () => {
 			width = wrap.clientWidth;
 			size = wrap.clientHeight;
-			dpr = Math.min(window.devicePixelRatio || 1, 2, MAX_CANVAS / Math.max(width, size, 1));
-			wrap.style.setProperty('--w', String(lineScale()));
+			const w = lineScale();
+			wrap.style.setProperty('--w', String(w));
+
+			// The canvases cover only the part of the box on the screen, plus room for the
+			// blur to fade out past the edge of the screen rather than at it.
+			const box = wrap.getBoundingClientRect();
+			const room = 32 * w;
+			const x0 = Math.floor(Math.max(0, -room - box.left));
+			const y0 = Math.floor(Math.max(0, -room - box.top));
+			const x1 = Math.ceil(Math.min(width, innerWidth + room - box.left));
+			const y1 = Math.ceil(Math.min(size, innerHeight + room - box.top));
+			area = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+
+			dpr = Math.min(window.devicePixelRatio || 1, 2, MAX_CANVAS / Math.max(area.w, area.h, 1));
 			for (const canvas of [ringCanvas, glowCanvas, haloCanvas]) {
-				canvas.width = Math.round(width * dpr);
-				canvas.height = Math.round(size * dpr);
+				canvas.width = Math.round(area.w * dpr);
+				canvas.height = Math.round(area.h * dpr);
+				canvas.style.left = `${area.x}px`;
+				canvas.style.top = `${area.y}px`;
+				canvas.style.width = `${area.w}px`;
+				canvas.style.height = `${area.h}px`;
 			}
 			if (still) draw(0);
 		};
+		// the box changes size with the page; the screen can change without it doing so
 		const observer = new ResizeObserver(resize);
 		observer.observe(wrap);
+		addEventListener('resize', resize);
 		resize();
+		const stop = () => {
+			observer.disconnect();
+			removeEventListener('resize', resize);
+		};
 
-		if (still) return () => observer.disconnect();
+		if (still) return stop;
 
 		let frame = requestAnimationFrame(function loop(now) {
 			draw(now / 1000);
@@ -154,7 +181,7 @@
 		});
 		return () => {
 			cancelAnimationFrame(frame);
-			observer.disconnect();
+			stop();
 		};
 	});
 </script>
@@ -170,11 +197,11 @@
 		position: relative;
 		aspect-ratio: 1;
 	}
+	/* placed and sized by the script, over the part of the box on the screen */
 	canvas {
 		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
+		top: 0;
+		left: 0;
 	}
 	.halo {
 		filter: blur(calc(12px * var(--w, 1))) saturate(1.3);
