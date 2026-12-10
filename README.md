@@ -106,8 +106,9 @@ there. The ring's colors, number of loops and motion are constants at the top of
 The Worker answers on yovellabs.com (a Custom Domain). www and agency.yovellabs.com are
 proxied CNAME records to it, and Cloudflare Redirect Rules (in the dashboard, not in this
 repo) send them to the same path on https://yovellabs.com: www with a permanent 301,
-agency with a temporary 302, so it can get its own page later. Every page also has a
-canonical link to `site.url`, which covers workers.dev, preview URLs and links with
+agency with a temporary 302, so it can get its own page later. The `*.workers.dev`
+address and preview URLs are turned off in `wrangler.jsonc`, so the site has no other
+copies. Every page also has a canonical link to `site.url`, which covers links with
 tracking parameters.
 
 ## Link previews and SEO
@@ -140,8 +141,9 @@ pnpm run build
 pnpm exec wrangler deploy
 ```
 
-The site will be available at `https://yovellabs.<your-account>.workers.dev`. To add a custom
-domain, go to Cloudflare Dashboard → Workers & Pages → yovellabs → Settings → Domains & Routes.
+The Worker has no `*.workers.dev` address (`workers_dev: false`), so it is reachable only
+through its custom domain: Cloudflare Dashboard → Workers & Pages → the Worker → Settings →
+Domains & Routes.
 
 Option 2, auto-deploy from GitHub: Cloudflare Dashboard → Workers & Pages → Create →
 Import a repository. Build command: `pnpm run build`, deploy command: `pnpm exec wrangler deploy`.

@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "yovellabs",
+	"name": "website",
 	"compatibility_date": "2026-12-09",
 	"compatibility_flags": ["nodejs_als"],
 	"main": ".svelte-kit/cloudflare/_worker.js",
@@ -8,6 +8,8 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
-	"workers_dev": true,
-	"preview_urls": true
+	// the site lives only on yovellabs.com: no *.workers.dev address and no preview URLs,
+	// so there are no copies of it on other addresses
+	"workers_dev": false,
+	"preview_urls": false
 }
