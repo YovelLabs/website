@@ -20,7 +20,3 @@ export const services = {
 		'Second Brain that keeps everything your company knows, ready to use'
 	]
 };
-
-export const contact = {
-	cta: 'Email us'
-};

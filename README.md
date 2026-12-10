@@ -40,7 +40,7 @@ src/
   app.css               design tokens (colors, fonts) and resets
   app.html              HTML template (adds the `js` class the typing effect relies on)
   lib/
-    content.ts          ALL site copy: name, email, intro, services, contact
+    content.ts          ALL site copy: name, email, intro, services
     index.ts            re-exports (import via '#lib')
     LightRing.svelte    the animated ring of light (canvas)
     assets/favicon.svg  favicon: "YL" in Inter Bold, black on white
@@ -59,7 +59,6 @@ You don't need to hunt for copy in the markup: all of it lives in `src/lib/conte
 - `site`: name, email, page `<title>` and meta description
 - `intro`: the short text about the studio
 - `services`: the "What we build" label and the list of services
-- `contact`: the button text (the button opens `mailto:` with `site.email`)
 
 ## Still to replace (TODO)
 

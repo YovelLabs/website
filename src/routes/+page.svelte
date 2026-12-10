@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { site, intro, services, contact } from '#lib';
+	import { site, intro, services } from '#lib';
 	import LightRing from '#lib/LightRing.svelte';
 
 	const year = new Date().getFullYear();
@@ -73,7 +73,6 @@
 			</section>
 
 			<div class="contact">
-				<a class="btn" href={mailto}>{contact.cta}<span aria-hidden="true">→</span></a>
 				<a class="mono email" href={mailto}>{site.email}</a>
 			</div>
 		</div>
@@ -205,35 +204,6 @@
 		color: var(--muted);
 	}
 
-	.contact {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 12px 20px;
-	}
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		height: 44px;
-		padding: 0 20px;
-		border-radius: 999px;
-		background: var(--fg);
-		color: var(--bg);
-		font-weight: 500;
-		text-decoration: none;
-		transition: background 0.15s ease;
-	}
-	.btn span {
-		transition: transform 0.15s ease;
-	}
-	.btn:hover {
-		background: #000;
-	}
-	.btn:hover span {
-		transform: translateX(3px);
-	}
-	.btn:focus-visible,
 	.email:focus-visible {
 		outline: 2px solid var(--fg);
 		outline-offset: 3px;
