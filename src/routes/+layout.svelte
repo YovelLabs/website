@@ -7,6 +7,27 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const canonical = $derived(new URL(page.url.pathname, site.url).href);
+	// the picture shown when the link is shared; made from src/routes/og-image (see README)
+	const ogImage = new URL('/og-image.png', site.url).href;
+
+	// tells search engines who we are and how to reach us (schema.org Organization)
+	const organization = {
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: site.name,
+		url: site.url,
+		logo: new URL('/apple-touch-icon.png', site.url).href,
+		email: site.email,
+		description: site.description
+	};
+	// `<` is escaped so the JSON can never close the script tag early
+	const jsonLd =
+		'<script type="application/ld+json">' +
+		JSON.stringify(organization).replace(/</g, '\\u003c') +
+		'</' +
+		'script>';
 </script>
 
 <svelte:head>
@@ -22,7 +43,24 @@
 	<meta name="description" content={site.description} />
 	<!-- the same site is also served on www and agency.yovellabs.com: this tells search
 	     engines to index only the main address, so they don't count duplicates -->
-	<link rel="canonical" href={new URL(page.url.pathname, site.url).href} />
+	<link rel="canonical" href={canonical} />
+
+	<!-- link previews (Open Graph): Telegram, Slack, LinkedIn, Facebook, iMessage…;
+	     X/Twitter reads the same tags and only needs the card type -->
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={site.name} />
+	<meta property="og:title" content={site.title} />
+	<meta property="og:description" content={site.description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="{site.name}: {site.tagline}" />
+	<meta name="twitter:card" content="summary_large_image" />
+
+	{@html jsonLd}
 </svelte:head>
 
 {@render children()}

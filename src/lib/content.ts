@@ -6,6 +6,8 @@ export const site = {
 	url: 'https://yovellabs.com',
 	email: 'hello@yovellabs.com', // TODO: real address
 	title: 'YovelLabs',
+	// one line under the name on the link preview picture (static/og-image.png)
+	tagline: 'AI that works for you, built on your own data.',
 	description:
 		'YovelLabs builds AI agents, end-to-end automation and a Second Brain for your company, all on your own data. Get in touch by email.'
 };

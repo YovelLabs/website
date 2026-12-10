@@ -45,10 +45,13 @@ src/
     LightRing.svelte    the animated ring of light (canvas)
     assets/favicon.svg  favicon: "YL" in Inter Bold, black on white
   routes/
-    +layout.svelte      font, global styles, <title>, description and canonical link
+    +layout.svelte      font, global styles and every <head> tag: title, description,
+                        canonical, Open Graph, JSON-LD
     +page.svelte        the page: markup, styles and the typing effect
+    og-image/           the link preview picture laid out at 1200×630 (dev only)
 static/                 files served as is: robots.txt (points to the sitemap),
                         sitemap.xml (one <url> per page, on https://yovellabs.com),
+                        og-image.png (link preview picture, 1200×630),
                         favicon-32.png (Safari tabs),
                         apple-touch-icon.png (iPhone home screen, 180×180)
 wrangler.jsonc          Cloudflare Workers config
@@ -58,7 +61,8 @@ wrangler.jsonc          Cloudflare Workers config
 
 You don't need to hunt for copy in the markup: all of it lives in `src/lib/content.ts`.
 
-- `site`: name, main address (`url`), email, page `<title>` and meta description
+- `site`: name, main address (`url`), email, page `<title>`, meta description and the
+  `tagline` on the link preview picture
 - `intro`: the short text about the studio
 - `services`: the "What we build" label and the list of services
 
@@ -101,9 +105,32 @@ there. The ring's colors, number of loops and motion are constants at the top of
 
 ## Domains
 
-The Worker answers on yovellabs.com, www.yovellabs.com and agency.yovellabs.com. Every
-page has a canonical link to the same path on `site.url` (https://yovellabs.com), so
-search engines index only the main address and don't flag the others as duplicates.
+The Worker answers on yovellabs.com (a Custom Domain). www and agency.yovellabs.com are
+proxied CNAME records to it, and Cloudflare Redirect Rules (in the dashboard, not in this
+repo) send them to the same path on https://yovellabs.com: www with a permanent 301,
+agency with a temporary 302, so it can get its own page later. Every page also has a
+canonical link to `site.url`, which covers workers.dev, preview URLs and links with
+tracking parameters.
+
+## Link previews and SEO
+
+`src/routes/+layout.svelte` sets the title, description and canonical link, Open Graph
+tags for link previews (X/Twitter reads them too, with a `summary_large_image` card) and
+a schema.org `Organization` in JSON-LD. Everything comes from `site` in `content.ts`.
+
+The preview picture, `static/og-image.png`, is a screenshot of `/og-image`, a page that
+only opens in dev. After changing the name or tagline, run `pnpm run dev` and make a new
+one with Chrome (macOS path):
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --user-data-dir=/tmp/og-chrome --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --force-prefers-reduced-motion --virtual-time-budget=10000 \
+  --screenshot="$PWD/static/og-image.png" http://localhost:5173/og-image
+```
+
+Reduced motion makes the ring draw one still frame, so the picture is the same every
+time. Add `--force-dark-mode` for the dark version.
 
 ## Deploying to Cloudflare
 
