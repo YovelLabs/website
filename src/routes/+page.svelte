@@ -1,104 +1,170 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { site, intro, services, contact } from '#lib';
+	import LightRing from '#lib/LightRing.svelte';
 
 	const year = new Date().getFullYear();
 	const mailto = `mailto:${site.email}`;
+
+	// Terminal effect: the intro is typed out once, then the cursor keeps blinking.
+	// The server renders the full text, so the page works and reads fine without JS.
+	let typed = $state(intro.text);
+	let live = $state(false); // JS has taken over the text
+	let typing = $state(false);
+
+	onMount(() => {
+		live = true;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const text = intro.text;
+		// When each character appears, in ms from the start, with a little jitter.
+		const at: number[] = [];
+		let t = 600;
+		for (let i = 0; i < text.length; i++) {
+			t += 18 + Math.random() * 36;
+			at.push(t);
+		}
+
+		typed = '';
+		typing = true;
+		// Animation frames don't run in hidden tabs, so typing starts only
+		// once the page is actually visible.
+		let start: number | undefined;
+		let frame = requestAnimationFrame(function step(now) {
+			start ??= now;
+			let n = typed.length;
+			while (n < text.length && at[n] <= now - start) n++;
+			if (n !== typed.length) typed = text.slice(0, n);
+			if (n < text.length) frame = requestAnimationFrame(step);
+			else typing = false;
+		});
+		return () => cancelAnimationFrame(frame);
+	});
 </script>
 
-<div class="frame">
-	<header class="row bar">
-		<span class="cell"></span>
-		<span class="cell mono">{intro.tagline}</span>
-	</header>
-
-	<main>
-		<section class="row intro">
-			<div class="cell">
+<div class="page">
+	<main class="hero">
+		<div class="card">
+			<header>
 				<h1>{site.name}</h1>
-			</div>
-			<div class="cell intro-text">
-				<p>{intro.text}</p>
-			</div>
-		</section>
+				<!-- the transparent copy keeps the paragraph's size and stays readable
+				     by screen readers; the typed copy is drawn on top of it -->
+				<p class="intro">
+					<span class="ghost">{intro.text}</span>
+					<span class={{ typed: true, live, typing }} aria-hidden="true">
+						{typed}<span class="cursor"></span>
+					</span>
+				</p>
+			</header>
 
-		<section class="row" aria-labelledby="services">
-			<h2 class="cell" id="services">{services.label}</h2>
-			<ol class="cell list">
-				{#each services.items as item, i (item)}
-					<li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{item}</li>
-				{/each}
-			</ol>
-		</section>
+			<section aria-labelledby="services">
+				<h2 id="services">{services.label}</h2>
+				<ol class="list">
+					{#each services.items as item, i (item)}
+						<li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{item}</li>
+					{/each}
+				</ol>
+			</section>
 
-		<section class="row" aria-labelledby="contact">
-			<h2 class="cell" id="contact">{contact.label}</h2>
-			<div class="cell contact">
+			<div class="contact">
 				<a class="btn" href={mailto}>{contact.cta}<span aria-hidden="true">→</span></a>
 				<a class="mono email" href={mailto}>{site.email}</a>
 			</div>
-		</section>
+		</div>
+
+		<!-- the ring "speaks" while the intro is being typed -->
+		<div class="visual"><LightRing active={typing} /></div>
 	</main>
 
-	<footer class="row bar">
-		<span class="cell mono">© {year} {site.name}</span>
-		<span class="cell"></span>
-	</footer>
+	<footer class="mono">© {year} {site.name}</footer>
 </div>
 
 <style>
-	/* A centered sheet: thin guides on both sides and down the middle,
-	   rows separated by hairlines that run past the sheet and fade out. */
-	.frame {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		max-width: var(--frame);
-		min-height: 100svh;
-		margin: 0 auto;
-		border-inline: 1px solid var(--line);
-	}
-	.frame::before {
-		content: '';
-		position: absolute;
-		inset-block: 0;
-		left: 50%;
-		width: 1px;
-		background: var(--line);
-		pointer-events: none;
-	}
-	main {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-	}
-	.row {
-		position: relative;
+	/* A wide centered container: the text on its left edge, the ring on the right. */
+	.page {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 1fr auto;
+		width: min(100% - 40px, var(--container));
+		min-height: 100svh;
+		margin-inline: auto;
+		padding-block: 48px 24px;
 	}
-	.row::after {
-		content: '';
+	.hero {
+		align-self: center;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 48px;
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+
+	h1 {
+		font-size: clamp(40px, 6vw, 56px);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.045em;
+	}
+
+	/* Intro with the typing effect */
+	.intro {
+		position: relative;
+		max-width: 34em;
+		margin-top: 20px;
+		font-size: 17px;
+		line-height: 1.5;
+	}
+	.ghost {
+		color: transparent;
+	}
+	.typed {
 		position: absolute;
-		left: 50%;
-		bottom: -1px;
-		width: 100vw;
-		height: 1px;
-		transform: translateX(-50%);
-		background: linear-gradient(
-			to right,
-			transparent,
-			var(--line) 20%,
-			var(--line) 80%,
-			transparent
-		);
+		inset: 0;
 		pointer-events: none;
 	}
-	footer::after {
-		display: none;
+	:global(html.js) .typed:not(.live) {
+		visibility: hidden;
 	}
-	.cell {
+	.cursor {
+		display: inline-block;
+		width: 0.5em;
+		height: 1.15em;
+		margin-left: 2px;
+		vertical-align: -0.2em;
+		border-radius: 1px;
+		background: linear-gradient(180deg, var(--accent-from), var(--accent-to));
+		animation: blink 1.1s steps(1) infinite;
+	}
+	.typing .cursor {
+		animation: none;
+	}
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	h2 {
+		margin-bottom: 12px;
+		font-size: inherit;
+		font-weight: 400;
+		color: var(--muted);
+	}
+	.list {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
 		margin: 0;
-		padding: 20px;
+		padding: 0;
+		list-style: none;
+	}
+	.list li {
+		display: flex;
+		gap: 16px;
+		align-items: baseline;
 	}
 
 	.mono {
@@ -107,52 +173,7 @@
 		letter-spacing: 0.02em;
 		color: var(--muted);
 	}
-	.bar .cell {
-		padding-block: 18px;
-	}
 
-	/* Intro: the name on the left, the text pinned to the bottom on the right */
-	.intro {
-		flex: 1 0 auto;
-		min-height: 300px;
-		max-height: max(300px, 55svh);
-	}
-	h1 {
-		margin: 0;
-		font-size: clamp(44px, 6.4vw, 64px);
-		font-weight: 600;
-		line-height: 1;
-		letter-spacing: -0.045em;
-	}
-	.intro-text {
-		display: flex;
-		align-items: flex-end;
-	}
-	.intro-text p {
-		max-width: 380px;
-	}
-
-	h2 {
-		font-size: inherit;
-		font-weight: 400;
-	}
-
-	/* Services: a short numbered list, one hairline per line */
-	.list {
-		padding: 0;
-		list-style: none;
-	}
-	.list li {
-		display: flex;
-		gap: 20px;
-		align-items: baseline;
-		padding: 12px 20px;
-	}
-	.list li + li {
-		border-top: 1px solid var(--line);
-	}
-
-	/* Contact */
 	.contact {
 		display: flex;
 		flex-wrap: wrap;
@@ -193,31 +214,28 @@
 		color: var(--fg);
 	}
 
+	.visual {
+		width: clamp(220px, 28vw, 340px);
+	}
+
+	footer {
+		padding-top: 48px;
+	}
+
 	@media (max-width: 720px) {
-		.frame::before {
-			display: none;
-		}
-		.row {
+		.hero {
 			grid-template-columns: 1fr;
+			gap: 32px;
 		}
-		.cell:empty {
-			display: none;
+		.visual {
+			order: -1;
+			width: 112px;
 		}
-		h2.cell {
-			padding-bottom: 0;
-			color: var(--muted);
-		}
-		.intro {
-			min-height: 0;
-		}
-		.intro .cell:first-child {
-			padding-top: 48px;
-		}
-		.intro-text {
-			padding-bottom: 48px;
-		}
-		.list li {
-			padding-inline: 20px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cursor {
+			animation: none;
 		}
 	}
 </style>

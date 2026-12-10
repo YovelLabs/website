@@ -37,15 +37,16 @@ pnpm run dev       # http://localhost:5173
 
 ```
 src/
-  app.css               design tokens (colors, fonts), resets, paper-grain background
-  app.html              HTML template
+  app.css               design tokens (colors, cursor gradient, fonts) and resets
+  app.html              HTML template (adds the `js` class the typing effect relies on)
   lib/
     content.ts          ALL site copy: name, email, intro, services, contact
     index.ts            re-exports (import via '#lib')
+    LightRing.svelte    the animated ring of light (canvas)
     assets/favicon.svg  favicon
   routes/
     +layout.svelte      font, global styles, <title> and description
-    +page.svelte        the page: markup and styles
+    +page.svelte        the page: markup, styles and the typing effect
 static/                 files served as is (robots.txt)
 wrangler.jsonc          Cloudflare Workers config
 ```
@@ -55,9 +56,9 @@ wrangler.jsonc          Cloudflare Workers config
 You don't need to hunt for copy in the markup: all of it lives in `src/lib/content.ts`.
 
 - `site`: name, email, page `<title>` and meta description
-- `intro`: the tagline in the top bar and the short text about the studio
+- `intro`: the short text about the studio
 - `services`: the "What we do" label and the list of services
-- `contact`: the "Contact" label and the button text (the button opens `mailto:` with `site.email`)
+- `contact`: the button text (the button opens `mailto:` with `site.email`)
 
 ## Still to replace (TODO)
 
@@ -67,12 +68,28 @@ You don't need to hunt for copy in the markup: all of it lives in `src/lib/conte
 
 ## Design
 
-Inspired by the minimalism of [Orbit by Linear](https://orbit.linear.app/): one screen,
-an off-white background with a faint paper grain, a centered sheet split into two
-columns by thin guide lines, and hairlines between rows that fade out past the sheet.
-The name is the only large element; everything else is small text, with monospace
-for secondary details. No color: dark grey type and one dark button.
-The main variables are in `src/app.css` (`--fg`, `--muted`, `--line`, `--bg`, `--frame`, `--mono`).
+Minimal, one screen. The layout idea comes from [Orbit by Linear](https://orbit.linear.app/),
+the ring of light from voice-assistant UIs like [Voice ring](https://libraries.dev/voice-ring)
+(our own canvas implementation, no dependencies).
+
+- White background, a wide centered container, everything aligned to its left edge.
+  Three evenly spaced groups answer who we are, what we do and how to get in touch.
+  No lines or boxes.
+- The name is the only large element; monospace is used for secondary details.
+- A ring of light sits to the right of the text: four wobbly loops drawn like neon
+  tubes, with a spectrum gradient along the ring (pink, peach, violet, blue), a thin
+  white core with glints travelling around it, a soft glow right around the lines and
+  a wide halo behind.
+  While the intro is being typed the ring "speaks" and moves more, then it calms down.
+  On phones it moves above the name.
+- Terminal effect: the intro is typed out once and a gradient block cursor keeps
+  blinking after it. The server renders the full text, so it works without JS and
+  stays readable by screen readers and search engines.
+- With "reduce motion" turned on in the OS, nothing moves: the text appears at once.
+
+The main variables are in `src/app.css` (`--fg`, `--muted`, `--bg`, `--container`,
+`--mono` and the cursor gradient `--accent-from`, `--accent-to`). The ring's colors,
+number of loops and motion are constants at the top of `src/lib/LightRing.svelte`.
 
 ## Deploying to Cloudflare
 

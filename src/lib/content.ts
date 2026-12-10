@@ -3,13 +3,12 @@
 export const site = {
 	name: 'YovelLabs',
 	email: 'hello@yovellabs.com', // TODO: real address
-	title: 'YovelLabs: AI & automation studio',
+	title: 'YovelLabs',
 	description:
 		'YovelLabs is a studio that builds AI assistants, business automation and websites. Get in touch by email.'
 };
 
 export const intro = {
-	tagline: 'AI & automation studio',
 	text: 'We build AI and automation for businesses. Tell us what takes up your team’s time, and we’ll show you how to automate it.'
 };
 
@@ -19,6 +18,5 @@ export const services = {
 };
 
 export const contact = {
-	label: 'Contact',
 	cta: 'Email us'
 };
