@@ -1,6 +1,7 @@
-# YovelLabs: landing page
+# YovelLabs website
 
-Website of YovelLabs, a studio for AI and automation for business. The site is in English.
+A one-page business card for YovelLabs, a studio for AI and automation for business:
+who we are, what we do and how to reach us by email. The site is in English.
 
 ## Stack
 
@@ -36,16 +37,16 @@ pnpm run dev       # http://localhost:5173
 
 ```
 src/
-  app.css               global styles, colors, buttons, section grid
+  app.css               design tokens (colors, fonts), resets, paper-grain background
   app.html              HTML template
   lib/
-    content.ts          ALL site copy: hero, services, steps, products, testimonials, contacts
+    content.ts          ALL site copy: name, email, intro, services, contact
     index.ts            re-exports (import via '#lib')
     assets/favicon.svg  favicon
   routes/
     +layout.svelte      font, global styles, <title> and description
-    +page.svelte        markup and styles for every landing section
-static/                 files served as is (robots.txt, images)
+    +page.svelte        the page: markup and styles
+static/                 files served as is (robots.txt)
 wrangler.jsonc          Cloudflare Workers config
 ```
 
@@ -53,30 +54,25 @@ wrangler.jsonc          Cloudflare Workers config
 
 You don't need to hunt for copy in the markup: all of it lives in `src/lib/content.ts`.
 
-- `site`: name, email, Telegram link
-- `hero`: eyebrow, main headline, description
-- `clients`: client list for the logo strip
-- `services`: service cards (title, text, tags, gradient)
-- `steps`: "How we work" steps
-- `products`: products in the Labs section
-- `testimonials`: testimonials (quote, name, role, result)
+- `site`: name, email, page `<title>` and meta description
+- `intro`: the tagline in the top bar and the short text about the studio
+- `services`: the "What we do" label and the list of services
+- `contact`: the "Contact" label and the button text (the button opens `mailto:` with `site.email`)
 
 ## Still to replace (TODO)
 
-- [ ] Real email and Telegram in `site`
-- [ ] Real clients in `clients` (ideally SVG logos in `static/logos/`)
-- [ ] Real testimonials in `testimonials`, with numbers in the `result` field
-- [ ] Product names and descriptions in `products`
+- [ ] Real email in `site.email`
 - [ ] Open Graph image and social meta tags
-- [ ] Contact form (e.g. a SvelteKit form action + Telegram bot or email)
 - [ ] Analytics (Cloudflare Web Analytics)
 
 ## Design
 
-Reference: ElevenLabs style. White background, large black type with tight
-letter spacing, lots of whitespace. Color appears only in soft pastel
-gradients (lavender, pink, peach, light blue, mint). The main variables
-are in `src/app.css` (`--fg`, `--muted`, `--line`, `--soft`, `--radius`).
+Inspired by the minimalism of [Orbit by Linear](https://orbit.linear.app/): one screen,
+an off-white background with a faint paper grain, a centered sheet split into two
+columns by thin guide lines, and hairlines between rows that fade out past the sheet.
+The name is the only large element; everything else is small text, with monospace
+for secondary details. No color: dark grey type and one dark button.
+The main variables are in `src/app.css` (`--fg`, `--muted`, `--line`, `--bg`, `--frame`, `--mono`).
 
 ## Deploying to Cloudflare
 

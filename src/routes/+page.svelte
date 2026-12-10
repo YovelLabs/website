@@ -1,559 +1,223 @@
 <script lang="ts">
-	import { site, hero, clients, services, steps, products, testimonials } from '#lib';
+	import { site, intro, services, contact } from '#lib';
 
-	const nav = [
-		{ href: '#services', label: 'Services' },
-		{ href: '#process', label: 'Process' },
-		{ href: '#labs', label: 'Labs' },
-		{ href: '#clients', label: 'Clients' }
-	];
+	const year = new Date().getFullYear();
+	const mailto = `mailto:${site.email}`;
 </script>
 
-<header class="nav">
-	<div class="container nav-inner">
-		<a href="/" class="logo"><span class="logo-dot"></span>{site.name}</a>
-		<nav>
-			{#each nav as item (item.href)}
-				<a href={item.href}>{item.label}</a>
-			{/each}
-		</nav>
-		<a href="#contact" class="btn btn-dark nav-cta">Discuss a project</a>
-	</div>
-</header>
+<div class="frame">
+	<header class="row bar">
+		<span class="cell"></span>
+		<span class="cell mono">{intro.tagline}</span>
+	</header>
 
-<main>
-	<!-- Hero -->
-	<section class="hero">
-		<div class="orbs" aria-hidden="true">
-			<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-		</div>
-		<div class="container hero-inner">
-			<span class="eyebrow">{hero.eyebrow}</span>
-			<h1>{hero.title}</h1>
-			<p class="lead">{hero.subtitle}</p>
-			<div class="hero-ctas">
-				<a href="#contact" class="btn btn-dark">Discuss a project</a>
-				<a href="#services" class="btn btn-light">What we do</a>
+	<main>
+		<section class="row intro">
+			<div class="cell">
+				<h1>{site.name}</h1>
 			</div>
-		</div>
-	</section>
+			<div class="cell intro-text">
+				<p>{intro.text}</p>
+			</div>
+		</section>
 
-	<!-- Clients strip -->
-	<section class="logos">
-		<div class="container">
-			<p class="logos-label">Trusted by growing businesses</p>
-			<div class="logos-row">
-				{#each clients as c (c)}<span>{c}</span>{/each}
-			</div>
-		</div>
-	</section>
-
-	<!-- Services -->
-	<section id="services" class="section">
-		<div class="container">
-			<div class="section-head">
-				<div>
-					<span class="eyebrow">Services</span>
-					<h2>One studio for AI, automation and growth.</h2>
-				</div>
-				<p>
-					Start with one task or hand us the whole stack. Every tool serves one goal: less routine,
-					more revenue.
-				</p>
-			</div>
-			<div class="services">
-				{#each services as s (s.title)}
-					<article class="card">
-						<div class="card-art" style:background={s.gradient}></div>
-						<div class="card-body">
-							<h3>{s.title}</h3>
-							<p>{s.text}</p>
-							<ul class="tags">
-								{#each s.tags as t (t)}<li>{t}</li>{/each}
-							</ul>
-						</div>
-					</article>
+		<section class="row" aria-labelledby="services">
+			<h2 class="cell" id="services">{services.label}</h2>
+			<ol class="cell list">
+				{#each services.items as item, i (item)}
+					<li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{item}</li>
 				{/each}
-			</div>
-		</div>
-	</section>
+			</ol>
+		</section>
 
-	<!-- Process -->
-	<section id="process" class="section soft">
-		<div class="container">
-			<div class="section-head">
-				<div>
-					<span class="eyebrow">How we work</span>
-					<h2>From first call to results in three steps.</h2>
-				</div>
+		<section class="row" aria-labelledby="contact">
+			<h2 class="cell" id="contact">{contact.label}</h2>
+			<div class="cell contact">
+				<a class="btn" href={mailto}>{contact.cta}<span aria-hidden="true">→</span></a>
+				<a class="mono email" href={mailto}>{site.email}</a>
 			</div>
-			<div class="steps">
-				{#each steps as st (st.n)}
-					<div class="step">
-						<span class="step-n">{st.n}</span>
-						<h3>{st.title}</h3>
-						<p>{st.text}</p>
-					</div>
-				{/each}
-			</div>
-		</div>
-	</section>
+		</section>
+	</main>
 
-	<!-- Labs -->
-	<section id="labs" class="section">
-		<div class="container">
-			<div class="section-head">
-				<div>
-					<span class="eyebrow">Labs</span>
-					<h2>We also build our own products.</h2>
-				</div>
-				<p>
-					Ideas we test with clients become products anyone can subscribe to. Here is what is in the
-					lab.
-				</p>
-			</div>
-			<div class="products">
-				{#each products as p (p.name)}
-					<article class="product">
-						<div class="product-orb" style:background={p.gradient}></div>
-						<span class="badge">Coming soon</span>
-						<h3>{p.name}</h3>
-						<p>{p.text}</p>
-					</article>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<!-- Testimonials -->
-	<section id="clients" class="section soft">
-		<div class="container">
-			<div class="section-head">
-				<div>
-					<span class="eyebrow">Clients</span>
-					<h2>What clients say.</h2>
-				</div>
-			</div>
-			<div class="quotes">
-				{#each testimonials as q, i (i)}
-					<figure class="quote">
-						<span class="result">{q.result}</span>
-						<blockquote>“{q.quote}”</blockquote>
-						<figcaption>
-							<span class="avatar" aria-hidden="true">{q.name[0]}</span>
-							<span><strong>{q.name}</strong><small>{q.role}</small></span>
-						</figcaption>
-					</figure>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<!-- Contact -->
-	<section id="contact" class="section">
-		<div class="container">
-			<div class="cta">
-				<div class="cta-bg" aria-hidden="true"></div>
-				<span class="eyebrow">Contact</span>
-				<h2>Got a process that eats your time? Let's talk.</h2>
-				<p>
-					Tell us about your business. We reply within one working day with ideas and a rough
-					estimate.
-				</p>
-				<div class="hero-ctas">
-					<a href="mailto:{site.email}" class="btn btn-dark">{site.email}</a>
-					<a href={site.telegram} class="btn btn-light" target="_blank" rel="noopener">
-						Message on Telegram
-					</a>
-				</div>
-			</div>
-		</div>
-	</section>
-</main>
-
-<footer class="footer">
-	<div class="container footer-inner">
-		<a href="/" class="logo"><span class="logo-dot"></span>{site.name}</a>
-		<span>© {new Date().getFullYear()} YovelLabs. All rights reserved.</span>
-	</div>
-</footer>
+	<footer class="row bar">
+		<span class="cell mono">© {year} {site.name}</span>
+		<span class="cell"></span>
+	</footer>
+</div>
 
 <style>
-	/* Nav */
-	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		background: rgba(255, 255, 255, 0.8);
-		backdrop-filter: blur(12px);
-		border-bottom: 1px solid var(--line);
-	}
-	.nav-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		height: 68px;
-	}
-	.logo {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		font-weight: 650;
-		font-size: 18px;
-		letter-spacing: -0.02em;
-	}
-	.logo-dot {
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		background: conic-gradient(from 200deg, #c9b8ff, #ffb3e6, #ffd6b8, #b9f5d8, #a8e6ff, #c9b8ff);
-	}
-	nav {
-		display: flex;
-		gap: 32px;
-		font-size: 15px;
-		color: var(--muted);
-	}
-	nav a:hover {
-		color: var(--fg);
-	}
-	.nav-cta {
-		height: 38px;
-		font-size: 14px;
-	}
-
-	/* Hero */
-	.hero {
+	/* A centered sheet: thin guides on both sides and down the middle,
+	   rows separated by hairlines that run past the sheet and fade out. */
+	.frame {
 		position: relative;
-		overflow: hidden;
-		padding: 140px 0 120px;
-	}
-	.hero-inner {
-		position: relative;
-		text-align: center;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
+		max-width: var(--frame);
+		min-height: 100svh;
+		margin: 0 auto;
+		border-inline: 1px solid var(--line);
 	}
-	.hero h1 {
-		font-size: clamp(44px, 7.2vw, 92px);
-		line-height: 0.98;
-		letter-spacing: -0.045em;
-		font-weight: 600;
-		max-width: 1000px;
-		margin: 20px 0 28px;
-	}
-	.lead {
-		font-size: clamp(17px, 1.6vw, 20px);
-		line-height: 1.5;
-		color: var(--muted);
-		max-width: 620px;
-	}
-	.hero-ctas {
-		display: flex;
-		gap: 12px;
-		margin-top: 40px;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-	.orbs {
+	.frame::before {
+		content: '';
 		position: absolute;
-		inset: 0;
-		filter: blur(70px);
-		opacity: 0.55;
-		mask-image: linear-gradient(to bottom, #000 60%, transparent);
-		-webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+		inset-block: 0;
+		left: 50%;
+		width: 1px;
+		background: var(--line);
+		pointer-events: none;
 	}
-	.orb {
-		position: absolute;
-		border-radius: 50%;
-		animation: float 18s ease-in-out infinite alternate;
-	}
-	.o1 {
-		width: 520px;
-		height: 520px;
-		background: #d8c8ff;
-		left: -120px;
-		top: -80px;
-	}
-	.o2 {
-		width: 460px;
-		height: 460px;
-		background: #ffc6e8;
-		right: -100px;
-		top: 40px;
-		animation-delay: -6s;
-	}
-	.o3 {
-		width: 420px;
-		height: 420px;
-		background: #c2efff;
-		left: 35%;
-		bottom: -260px;
-		animation-delay: -12s;
-	}
-	@keyframes float {
-		to {
-			transform: translate(60px, 40px) scale(1.08);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.orb {
-			animation: none;
-		}
-	}
-
-	/* Logos */
-	.logos {
-		padding: 8px 0 40px;
-	}
-	.logos-label {
-		text-align: center;
-		font-size: 13px;
-		color: var(--muted);
-		margin-bottom: 24px;
-	}
-	.logos-row {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 20px 56px;
-		font-size: 20px;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		color: #b5b5b5;
-	}
-
-	/* Services */
-	.services {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 20px;
-	}
-	.card {
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow: hidden;
-		background: #fff;
-		transition:
-			transform 0.2s ease,
-			box-shadow 0.2s ease;
-	}
-	.card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.18);
-	}
-	.card-art {
-		height: 180px;
-	}
-	.card-body {
-		padding: 28px;
-	}
-	.card h3,
-	.product h3,
-	.step h3 {
-		font-size: 22px;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		margin-bottom: 10px;
-	}
-	.card p,
-	.product p,
-	.step p {
-		color: var(--muted);
-		line-height: 1.55;
-		font-size: 16px;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		list-style: none;
-		padding: 0;
-		margin: 20px 0 0;
-	}
-	.tags li {
-		font-size: 13px;
-		padding: 6px 12px;
-		border-radius: 999px;
-		background: var(--soft);
-	}
-
-	/* Process */
-	.soft {
-		background: var(--soft);
-	}
-	.steps {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 20px;
-	}
-	.step {
-		background: #fff;
-		border-radius: var(--radius);
-		padding: 32px;
-	}
-	.step-n {
-		display: inline-block;
-		font-size: 14px;
-		font-weight: 600;
-		margin-bottom: 48px;
-		background: linear-gradient(90deg, #9b7bff, #ff6fb5);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-
-	/* Labs */
-	.products {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 20px;
-	}
-	.product {
-		position: relative;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		padding: 28px;
-	}
-	.product-orb {
-		width: 72px;
-		height: 72px;
-		border-radius: 50%;
-		margin-bottom: 56px;
-	}
-	.badge {
-		position: absolute;
-		top: 28px;
-		right: 28px;
-		font-size: 12px;
-		font-weight: 500;
-		padding: 5px 10px;
-		border-radius: 999px;
-		border: 1px solid var(--line);
-		color: var(--muted);
-	}
-
-	/* Testimonials */
-	.quotes {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 20px;
-	}
-	.quote {
-		margin: 0;
-		background: #fff;
-		border-radius: var(--radius);
-		padding: 32px;
+	main {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-	}
-	.result {
-		align-self: flex-start;
-		font-size: 13px;
-		font-weight: 600;
-		padding: 6px 12px;
-		border-radius: 999px;
-		background: linear-gradient(90deg, #efe8ff, #ffe8f4);
-	}
-	blockquote {
-		margin: 0;
-		font-size: 18px;
-		line-height: 1.5;
-		letter-spacing: -0.01em;
 		flex: 1;
 	}
-	figcaption {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-	figcaption strong {
-		display: block;
-		font-size: 15px;
-	}
-	figcaption small {
-		color: var(--muted);
-		font-size: 14px;
-	}
-	.avatar {
-		width: 40px;
-		height: 40px;
-		border-radius: 50%;
+	.row {
+		position: relative;
 		display: grid;
-		place-items: center;
+		grid-template-columns: 1fr 1fr;
+	}
+	.row::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: -1px;
+		width: 100vw;
+		height: 1px;
+		transform: translateX(-50%);
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--line) 20%,
+			var(--line) 80%,
+			transparent
+		);
+		pointer-events: none;
+	}
+	footer::after {
+		display: none;
+	}
+	.cell {
+		margin: 0;
+		padding: 20px;
+	}
+
+	.mono {
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.02em;
+		color: var(--muted);
+	}
+	.bar .cell {
+		padding-block: 18px;
+	}
+
+	/* Intro: the name on the left, the text pinned to the bottom on the right */
+	.intro {
+		flex: 1 0 auto;
+		min-height: 300px;
+		max-height: max(300px, 55svh);
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(44px, 6.4vw, 64px);
 		font-weight: 600;
-		background: linear-gradient(135deg, #c9b8ff, #a8e6ff);
+		line-height: 1;
+		letter-spacing: -0.045em;
+	}
+	.intro-text {
+		display: flex;
+		align-items: flex-end;
+	}
+	.intro-text p {
+		max-width: 380px;
+	}
+
+	h2 {
+		font-size: inherit;
+		font-weight: 400;
+	}
+
+	/* Services: a short numbered list, one hairline per line */
+	.list {
+		padding: 0;
+		list-style: none;
+	}
+	.list li {
+		display: flex;
+		gap: 20px;
+		align-items: baseline;
+		padding: 12px 20px;
+	}
+	.list li + li {
+		border-top: 1px solid var(--line);
 	}
 
 	/* Contact */
-	.cta {
-		position: relative;
-		overflow: hidden;
-		border-radius: 32px;
-		padding: 96px 32px;
-		text-align: center;
+	.contact {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		isolation: isolate;
-	}
-	.cta-bg {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		background:
-			radial-gradient(circle at 15% 20%, #e3d8ff 0, transparent 45%),
-			radial-gradient(circle at 85% 30%, #ffd9ee 0, transparent 45%),
-			radial-gradient(circle at 50% 100%, #d4f4ff 0, transparent 55%), #fafafa;
-	}
-	.cta h2 {
-		font-size: clamp(34px, 5vw, 60px);
-		line-height: 1.02;
-		letter-spacing: -0.04em;
-		font-weight: 600;
-		max-width: 760px;
-		margin: 16px 0 20px;
-	}
-	.cta p {
-		color: var(--muted);
-		font-size: 18px;
-		line-height: 1.5;
-		max-width: 520px;
-	}
-
-	/* Footer */
-	.footer {
-		border-top: 1px solid var(--line);
-		padding: 32px 0;
-		font-size: 14px;
-		color: var(--muted);
-	}
-	.footer-inner {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 16px;
 		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
 	}
-	.footer .logo {
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		height: 40px;
+		padding: 0 16px;
+		border-radius: 6px;
+		background: var(--fg);
+		color: var(--bg);
+		font-weight: 500;
+		text-decoration: none;
+		transition: background 0.15s ease;
+	}
+	.btn span {
+		transition: transform 0.15s ease;
+	}
+	.btn:hover {
+		background: #000;
+	}
+	.btn:hover span {
+		transform: translateX(3px);
+	}
+	.btn:focus-visible,
+	.email:focus-visible {
+		outline: 2px solid var(--fg);
+		outline-offset: 3px;
+	}
+	.email {
+		text-underline-offset: 3px;
+	}
+	.email:hover {
 		color: var(--fg);
-		font-size: 16px;
 	}
 
-	@media (max-width: 900px) {
-		nav {
+	@media (max-width: 720px) {
+		.frame::before {
 			display: none;
 		}
-		.services,
-		.steps,
-		.products,
-		.quotes {
+		.row {
 			grid-template-columns: 1fr;
 		}
-		.hero {
-			padding: 96px 0 80px;
+		.cell:empty {
+			display: none;
+		}
+		h2.cell {
+			padding-bottom: 0;
+			color: var(--muted);
+		}
+		.intro {
+			min-height: 0;
+		}
+		.intro .cell:first-child {
+			padding-top: 48px;
+		}
+		.intro-text {
+			padding-bottom: 48px;
+		}
+		.list li {
+			padding-inline: 20px;
 		}
 	}
 </style>
