@@ -57,7 +57,7 @@ You don't need to hunt for copy in the markup: all of it lives in `src/lib/conte
 
 - `site`: name, email, page `<title>` and meta description
 - `intro`: the short text about the studio
-- `services`: the "What we do" label and the list of services
+- `services`: the "What we build" label and the list of services
 - `contact`: the button text (the button opens `mailto:` with `site.email`)
 
 ## Still to replace (TODO)

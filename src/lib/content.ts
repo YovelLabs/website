@@ -5,16 +5,20 @@ export const site = {
 	email: 'hello@yovellabs.com', // TODO: real address
 	title: 'YovelLabs',
 	description:
-		'YovelLabs is a studio that builds AI assistants, business automation and websites. Get in touch by email.'
+		'YovelLabs builds AI agents, end-to-end automation and a Second Brain for your company, all on your own data. Get in touch by email.'
 };
 
 export const intro = {
-	text: 'We build AI and automation for businesses. Tell us what takes up your team’s time, and we’ll show you how to automate it.'
+	text: 'AI that works for you, built on your own data. Tell us what takes up your team’s time, and we’ll show you how to automate it.'
 };
 
 export const services = {
-	label: 'What we do',
-	items: ['AI assistants and agents', 'Business automation', 'Websites and web apps']
+	label: 'What we build',
+	items: [
+		'AI Agents that do the work, not just answer questions',
+		'Automation that runs your processes end to end',
+		'Second Brain that keeps everything your company knows, ready to use'
+	]
 };
 
 export const contact = {
