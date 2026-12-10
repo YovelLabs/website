@@ -14,6 +14,9 @@
 	<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 	<link rel="icon" href={favicon} type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<!-- the browser bar on phones takes the page background in either theme -->
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
 	<title>{site.title}</title>
 	<meta name="description" content={site.description} />
 </svelte:head>

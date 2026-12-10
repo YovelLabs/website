@@ -1,4 +1,6 @@
+/* the page follows the system theme: light by default, dark when the system is dark */
 :root {
+	color-scheme: light dark;
 	--fg: #1a1a1a;
 	--muted: #8a8a8a;
 	--bg: #ffffff;
@@ -15,6 +17,13 @@
 	background: var(--bg);
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--fg: #ededed;
+		--muted: #8a8a8a;
+		--bg: #0a0a0a;
+	}
 }
 *,
 *::before,

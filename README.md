@@ -72,7 +72,10 @@ Minimal, one screen. The layout idea comes from [Orbit by Linear](https://orbit.
 the ring of light from voice-assistant UIs like [Voice ring](https://libraries.dev/voice-ring)
 (our own canvas implementation, no dependencies).
 
-- White background, a wide centered container, everything aligned to its left edge.
+- The page follows the system theme: dark text on white in light mode, light text on
+  near-black in dark mode, where the ring glows like neon. The browser bar on phones
+  takes the page color.
+- A wide centered container, everything aligned to its left edge.
   Three evenly spaced groups answer who we are, what we do and how to get in touch.
   No lines or boxes.
 - The name is the only large element; monospace is used for secondary details.
@@ -84,13 +87,14 @@ the ring of light from voice-assistant UIs like [Voice ring](https://libraries.d
   While the intro is being typed the ring "speaks" and moves more, then it calms down.
   On upright screens (phones, tablets) the ring is centred on the top edge instead, so
   its lower half hangs over the page like an arch, and the text starts below it.
-- Terminal effect: the intro is typed out once and a black block cursor keeps
-  blinking after it. The server renders the full text, so it works without JS and
-  stays readable by screen readers and search engines.
+- Terminal effect: the intro is typed out once and a block cursor in the text color
+  keeps blinking after it. The server renders the full text, so it works without JS
+  and stays readable by screen readers and search engines.
 - With "reduce motion" turned on in the OS, nothing moves: the text appears at once.
 
 The main variables are in `src/app.css` (`--fg`, `--muted`, `--bg`, `--container`,
-`--mono`). The ring's colors, number of loops and motion are constants at the top of
+`--mono`); the dark theme overrides the colors in a `prefers-color-scheme: dark` block
+there. The ring's colors, number of loops and motion are constants at the top of
 `src/lib/LightRing.svelte`.
 
 ## Deploying to Cloudflare
