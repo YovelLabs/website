@@ -145,7 +145,8 @@ the built site, never in `pnpm run dev`; an empty value in `content.ts` turns on
   visit twice.
 - [Umami](https://umami.is) Cloud, `site.analytics.umami` (Umami → Settings → Websites).
   Its script runs only on the main address (`data-domains`), so visits to a local
-  `pnpm run preview` are not counted.
+  `pnpm run preview` are not counted. Clicks on the email link are counted as the
+  "Email click" event (Umami → Events); copying the address is not.
 
 ## Deploying to Cloudflare
 

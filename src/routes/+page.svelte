@@ -117,7 +117,8 @@
 			</section>
 
 			<div class="contact">
-				<a class="mono email" href={mailto}>{site.email}</a>
+				<!-- data-umami-event: Umami counts each click as the "Email click" event -->
+				<a class="mono email" href={mailto} data-umami-event="Email click">{site.email}</a>
 			</div>
 		</div>
 	</main>
