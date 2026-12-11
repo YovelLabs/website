@@ -136,11 +136,16 @@ time. Add `--force-dark-mode` for the dark version.
 
 ## Analytics
 
-Cloudflare Web Analytics: no cookies, so no consent banner. The layout adds its script
-when `site.analyticsToken` in `content.ts` is set, and never in `pnpm run dev`. The token
-is in Cloudflare Dashboard → Web Analytics → the site → Manage site; set the site to
-"Enable with JS Snippet installation" there, so Cloudflare doesn't inject a second copy
-and count every visit twice.
+Two counters, both without cookies, so no consent banner. The layout adds them only to
+the built site, never in `pnpm run dev`; an empty value in `content.ts` turns one off.
+
+- Cloudflare Web Analytics, `site.analytics.cloudflare`. The token is in Cloudflare
+  Dashboard → Web Analytics → the site → Manage site; set the site to "Enable with JS
+  Snippet installation" there, so Cloudflare doesn't inject a second copy and count every
+  visit twice.
+- [Umami](https://umami.is) Cloud, `site.analytics.umami` (Umami → Settings → Websites).
+  Its script runs only on the main address (`data-domains`), so visits to a local
+  `pnpm run preview` are not counted.
 
 ## Deploying to Cloudflare
 

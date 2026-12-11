@@ -30,13 +30,20 @@
 		'</' +
 		'script>';
 
-	// Cloudflare Web Analytics: cookie-free visit counting, only on the live site
-	const analytics =
-		site.analyticsToken && !dev
-			? '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" ' +
-				`data-cf-beacon='${JSON.stringify({ token: site.analyticsToken })}'></` +
-				'script>'
-			: '';
+	// Analytics, both cookie-free and only on the live site: Cloudflare Web Analytics and
+	// Umami. Umami also runs only on the main address (data-domains), so a local
+	// `pnpm run preview` is not counted.
+	const cloudflare = site.analytics.cloudflare
+		? '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" ' +
+			`data-cf-beacon='${JSON.stringify({ token: site.analytics.cloudflare })}'></` +
+			'script>'
+		: '';
+	const umami = site.analytics.umami
+		? '<script defer src="https://cloud.umami.is/script.js" ' +
+			`data-website-id="${site.analytics.umami}" data-domains="${new URL(site.url).hostname}"></` +
+			'script>'
+		: '';
+	const analytics = dev ? '' : cloudflare + umami;
 </script>
 
 <svelte:head>
